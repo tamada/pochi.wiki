@@ -7,7 +7,9 @@ Returns an array of the available birthmark types.
 #### Response Example
 
 ```js
-[ "smc", "uc", "fuc", "kgram", "wsp" ]
+{ 
+    types: [ "smc", "uc", "fuc", "kgram", "wsp" ]
+}
 ```
 
 ### GET /api/birthmarks/{types}
@@ -45,7 +47,9 @@ The source of birthmarks are given by form data (`application/x-www-form-urlenco
 #### Request json form
 
 ```js
-[ "url1", "url2", ... ]
+{
+    urls: [ "url1", "url2", ... ]
+}
 ```
 
 If the given url requires the authorization, the current version of pochi did not support.
@@ -80,11 +84,13 @@ Response the available type and corresponding comparing algorithms.
 #### Response Example
 
 ```js
-[
-    { type: "smc", algorithms: [ "jaccard", ... ] },
-    { type: "uc", algorithms: [ "jaccard", ... ] },
-    ....
-]
+{
+    algorithms: [
+        { type: "smc", algorithms: [ "jaccard", ... ] },
+        { type: "uc", algorithms: [ "jaccard", ... ] },
+        ....
+    ]
+}
 ```
 
 ### POST /api/similarities?algorithm={algorithm}
